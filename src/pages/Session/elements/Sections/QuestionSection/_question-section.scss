@@ -22,7 +22,7 @@
                 border-right: 7px solid #006DAA;
 
                 &--img {
-                    max-width: 560px;
+                    max-width: 500px;
                 }
             }
 
@@ -54,6 +54,7 @@
 
     &__question {
         padding: 1.25rem;
+        flex: 40%;
 
         &--explanation {
             margin: 2rem 1rem;
