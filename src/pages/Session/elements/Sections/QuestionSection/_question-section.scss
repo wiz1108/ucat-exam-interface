@@ -14,9 +14,6 @@
         overflow: auto;
 
         .question-section__situation {
-            flex: 60%;
-            border-right: 7px solid #006DAA;
-
             &--img {
                 max-width: 500px;
                 /* smaller than 600px aka mobile */
