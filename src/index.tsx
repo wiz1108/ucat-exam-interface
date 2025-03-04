@@ -5,12 +5,26 @@ import store from 'store';
 import './scss/base.scss';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { disableReactDevTools } from '@fvilers/disable-react-devtools';
+import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
+import Page500 from 'pages/500';
+
+if (process.env.NODE_ENV === 'production') {
+  disableReactDevTools();
+}
+
+function fallbackRender({ error /* , resetErrorBoundary */ }: FallbackProps) {
+  console.error(error);
+  return <Page500 />;
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      <App />
+      <ErrorBoundary fallbackRender={fallbackRender}>
+        <App />
+      </ErrorBoundary>
     </Provider>
   </React.StrictMode>,
 );
