@@ -3,7 +3,7 @@ import './index.scss';
 
 export default function Page500() {
   return (
-    <>
+    <div id='error-boundary'>
       <div id="error">Error</div>
       <div className="error-num">
         500
@@ -16,6 +16,6 @@ export default function Page500() {
           a way out
         </a>
       </p>
-    </>
+    </div>
   );
 }
